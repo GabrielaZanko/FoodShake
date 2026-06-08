@@ -4,7 +4,23 @@ import { Accelerometer } from 'expo-sensors';
 import * as Haptics from 'expo-haptics';
 import { challenges } from './challenges';
 
+import ClickerScreen from "./clicker.js"
+
 export default function App() {
+
+  <NavigationContainer>
+      <Stack.Navigator
+        screenOptions={{
+          headerShown: false,
+        }}
+      >
+        <Stack.Screen
+          name="Clicker"
+          component={ClickerScreen}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
+
   const [currentChallenge, setCurrentChallenge] = useState(null);
   const [isShaking, setIsShaking] = useState(false);
   const subscriptionRef = useRef(null);
